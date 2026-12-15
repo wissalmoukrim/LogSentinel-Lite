@@ -1,4 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
+import colors from '../theme/colors';
+import BrandHeader from '../components/BrandHeader';
 import {
   ActivityIndicator,
   Pressable,
@@ -146,7 +148,7 @@ export default function PreAnalysisScreen({ navigation, route }) {
         <Text style={styles.backText}>‹ Retour à l’import</Text>
       </Pressable>
 
-      <Text style={styles.eyebrow}>LOGSENTINEL LITE</Text>
+      <BrandHeader />
       <Text style={styles.title}>Pré-analyse du fichier</Text>
       <Text style={styles.subtitle}>
         Cette étape vérifie que le fichier peut être lu et compte ses lignes. Elle ne lance pas l’analyse de sécurité.
@@ -162,7 +164,7 @@ export default function PreAnalysisScreen({ navigation, route }) {
 
       <View style={styles.statusCard}>
         <View style={styles.statusHeading}>
-          {readState.status === 'loading' ? <ActivityIndicator color="#6254D8" /> : null}
+          {readState.status === 'loading' ? <ActivityIndicator color={colors.primary} /> : null}
           <Text style={styles.statusTitle}>{statusLabel}</Text>
         </View>
 
@@ -235,36 +237,36 @@ function Stat({ label, value }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F4F6FC' },
+  container: { flex: 1, backgroundColor: colors.background },
   content: { paddingHorizontal: 22, paddingTop: 50, paddingBottom: 40 },
   backButton: { alignSelf: 'flex-start', paddingVertical: 8, marginBottom: 18 },
-  backText: { color: '#6254D8', fontSize: 15, fontWeight: '700' },
-  eyebrow: { color: '#6254D8', fontSize: 11, fontWeight: '800', letterSpacing: 1.5 },
-  title: { color: '#172033', fontSize: 27, fontWeight: '800', marginTop: 9 },
-  subtitle: { color: '#697386', fontSize: 14, lineHeight: 21, marginTop: 9, marginBottom: 20 },
-  fileCard: { backgroundColor: '#FFFFFF', borderRadius: 16, padding: 18, borderWidth: 1, borderColor: '#E6EAF3' },
-  cardLabel: { color: '#697386', fontSize: 12, fontWeight: '700' },
-  fileName: { color: '#172033', fontSize: 16, fontWeight: '800', marginTop: 7 },
-  detail: { color: '#697386', fontSize: 13, marginTop: 7 },
-  statusCard: { backgroundColor: '#FFFFFF', borderRadius: 16, padding: 18, marginTop: 15, borderWidth: 1, borderColor: '#E6EAF3' },
+  backText: { color: colors.primary, fontSize: 15, fontWeight: '700' },
+  eyebrow: { color: colors.primary, fontSize: 11, fontWeight: '800', letterSpacing: 1.5 },
+  title: { color: colors.ink, fontSize: 27, fontWeight: '800', marginTop: 9 },
+  subtitle: { color: colors.muted, fontSize: 14, lineHeight: 21, marginTop: 9, marginBottom: 20 },
+  fileCard: { backgroundColor: '#FFFFFF', borderRadius: 16, padding: 18, borderWidth: 1, borderColor: colors.border },
+  cardLabel: { color: colors.muted, fontSize: 12, fontWeight: '700' },
+  fileName: { color: colors.ink, fontSize: 16, fontWeight: '800', marginTop: 7 },
+  detail: { color: colors.muted, fontSize: 13, marginTop: 7 },
+  statusCard: { backgroundColor: '#FFFFFF', borderRadius: 16, padding: 18, marginTop: 15, borderWidth: 1, borderColor: colors.border },
   statusHeading: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  statusTitle: { color: '#172033', fontSize: 16, fontWeight: '800', flexShrink: 1 },
+  statusTitle: { color: colors.ink, fontSize: 16, fontWeight: '800', flexShrink: 1 },
   errorText: { color: '#A33232', fontSize: 13, lineHeight: 20, marginTop: 10 },
   statsGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 9, marginTop: 15 },
-  statCard: { flexGrow: 1, flexBasis: '30%', backgroundColor: '#F4F6FC', borderRadius: 12, padding: 12, minWidth: 95 },
-  statValue: { color: '#6254D8', fontSize: 22, fontWeight: '800' },
-  statLabel: { color: '#697386', fontSize: 11, lineHeight: 16, marginTop: 4 },
+  statCard: { flexGrow: 1, flexBasis: '30%', backgroundColor: colors.background, borderRadius: 12, padding: 12, minWidth: 95 },
+  statValue: { color: colors.primary, fontSize: 22, fontWeight: '800' },
+  statLabel: { color: colors.muted, fontSize: 11, lineHeight: 16, marginTop: 4 },
   warningCard: { backgroundColor: '#FFF8E7', borderRadius: 14, padding: 16, marginTop: 15, borderWidth: 1, borderColor: '#E8C96A' },
   warningTitle: { color: '#513F13', fontSize: 14, fontWeight: '800', marginBottom: 5 },
   warningText: { color: '#514B3C', fontSize: 13, lineHeight: 19, marginTop: 4 },
-  notice: { backgroundColor: '#EEEAFE', borderRadius: 14, padding: 16, marginTop: 15 },
-  noticeTitle: { color: '#493AA7', fontSize: 14, fontWeight: '800' },
-  noticeText: { color: '#514B7B', fontSize: 13, lineHeight: 20, marginTop: 7 },
-  primaryButton: { backgroundColor: '#6254D8', borderRadius: 12, minHeight: 52, paddingHorizontal: 18, paddingVertical: 14, alignItems: 'center', justifyContent: 'center', marginTop: 18 },
+  notice: { backgroundColor: colors.accent, borderRadius: 14, padding: 16, marginTop: 15 },
+  noticeTitle: { color: colors.accentInk, fontSize: 14, fontWeight: '800' },
+  noticeText: { color: colors.accentInk, fontSize: 13, lineHeight: 20, marginTop: 7 },
+  primaryButton: { backgroundColor: colors.primary, borderRadius: 12, minHeight: 52, paddingHorizontal: 18, paddingVertical: 14, alignItems: 'center', justifyContent: 'center', marginTop: 18 },
   primaryButtonText: { color: '#FFFFFF', fontSize: 15, fontWeight: '700', textAlign: 'center' },
   buttonDisabled: { opacity: 0.5 },
   buttonPressed: { opacity: 0.8 },
   confirmationText: { color: '#18794E', fontSize: 13, lineHeight: 19, textAlign: 'center', marginTop: 10 },
   secondaryButton: { alignItems: 'center', padding: 15, marginTop: 6 },
-  secondaryButtonText: { color: '#6254D8', fontWeight: '700' },
+  secondaryButtonText: { color: colors.primary, fontWeight: '700' },
 });

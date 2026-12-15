@@ -1,4 +1,6 @@
 import React, { useCallback, useState } from 'react';
+import colors from '../theme/colors';
+import BrandHeader from '../components/BrandHeader';
 import {
   ActivityIndicator,
   Pressable,
@@ -11,7 +13,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { listPreAnalysisHistory } from '../utils/preAnalysisHistory';
 
 const stats = [
-  { label: 'Événements analysés', value: '0', color: '#6254D8' },
+  { label: 'Événements analysés', value: '0', color: colors.primary },
   { label: 'Alertes élevées', value: '0', color: '#DC5B5B' },
   { label: 'Alertes moyennes', value: '0', color: '#D99A32' },
 ];
@@ -51,7 +53,7 @@ export default function DashboardScreen({ navigation, route }) {
     >
       <View style={styles.header}>
         <View>
-          <Text style={styles.eyebrow}>LOGSENTINEL LITE</Text>
+          <BrandHeader />
           <Text style={styles.title}>Tableau de bord</Text>
           <Text style={styles.welcome}>Bienvenue, {userLabel}</Text>
         </View>
@@ -91,7 +93,7 @@ export default function DashboardScreen({ navigation, route }) {
 
       {historyLoading ? (
         <View style={styles.emptyCard}>
-          <ActivityIndicator color="#6254D8" />
+          <ActivityIndicator color={colors.primary} />
           <Text style={styles.emptyText}>Chargement des pré-analyses locales…</Text>
         </View>
       ) : historyError ? (
@@ -164,7 +166,7 @@ function formatHistoryDate(value) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F4F6FC',
+    backgroundColor: colors.background,
   },
   content: {
     paddingHorizontal: 22,
@@ -178,19 +180,19 @@ const styles = StyleSheet.create({
     marginBottom: 25,
   },
   eyebrow: {
-    color: '#6254D8',
+    color: colors.primary,
     fontSize: 11,
     fontWeight: '800',
     letterSpacing: 1.4,
   },
   title: {
-    color: '#172033',
+    color: colors.ink,
     fontSize: 25,
     fontWeight: '800',
     marginTop: 7,
   },
   welcome: {
-    color: '#697386',
+    color: colors.muted,
     fontSize: 13,
     marginTop: 5,
   },
@@ -198,7 +200,7 @@ const styles = StyleSheet.create({
     width: 45,
     height: 45,
     borderRadius: 15,
-    backgroundColor: '#6254D8',
+    backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -236,7 +238,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   sectionTitle: {
-    color: '#172033',
+    color: colors.ink,
     fontSize: 18,
     fontWeight: '800',
     marginBottom: 14,
@@ -249,7 +251,7 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: '#E9ECF4',
+    borderColor: colors.border,
   },
   indicator: {
     width: 5,
@@ -261,11 +263,11 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   statLabel: {
-    color: '#697386',
+    color: colors.muted,
     fontSize: 13,
   },
   statValue: {
-    color: '#172033',
+    color: colors.ink,
     fontSize: 23,
     fontWeight: '800',
     marginTop: 5,
@@ -275,15 +277,15 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     padding: 20,
     borderWidth: 1,
-    borderColor: '#E9ECF4',
+    borderColor: colors.border,
   },
   emptyTitle: {
-    color: '#30394D',
+    color: colors.ink,
     fontWeight: '700',
     fontSize: 15,
   },
   emptyText: {
-    color: '#697386',
+    color: colors.muted,
     fontSize: 13,
     lineHeight: 20,
     marginTop: 8,
@@ -294,20 +296,20 @@ const styles = StyleSheet.create({
     padding: 16,
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: '#E9ECF4',
+    borderColor: colors.border,
   },
   historyName: {
-    color: '#172033',
+    color: colors.ink,
     fontSize: 15,
     fontWeight: '800',
   },
   historyMeta: {
-    color: '#697386',
+    color: colors.muted,
     fontSize: 12,
     marginTop: 6,
   },
   historyStatus: {
-    color: '#514B7B',
+    color: colors.accentInk,
     fontSize: 12,
     lineHeight: 17,
     marginTop: 7,
@@ -318,7 +320,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 4,
   },
   historyButtonText: {
-    color: '#6254D8',
+    color: colors.primary,
     fontWeight: '800',
   },
   localHistoryNote: {
@@ -338,13 +340,13 @@ const styles = StyleSheet.create({
     flexBasis: '45%',
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#DDE2EE',
+    borderColor: colors.border,
     borderRadius: 11,
     paddingHorizontal: 12,
     paddingVertical: 13,
   },
   quickActionText: {
-    color: '#6254D8',
+    color: colors.primary,
     fontSize: 12,
     lineHeight: 17,
     fontWeight: '800',
@@ -356,7 +358,7 @@ const styles = StyleSheet.create({
     marginTop: 15,
   },
   logoutText: {
-    color: '#6254D8',
+    color: colors.primary,
     fontWeight: '700',
   },
 });

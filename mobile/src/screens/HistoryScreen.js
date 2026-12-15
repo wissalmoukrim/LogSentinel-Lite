@@ -1,4 +1,6 @@
 import React, { useCallback, useState } from 'react';
+import colors from '../theme/colors';
+import BrandHeader from '../components/BrandHeader';
 import {
   ActivityIndicator,
   Pressable,
@@ -98,7 +100,7 @@ export default function HistoryScreen({ navigation }) {
         <Text style={styles.backText}>‹ Retour</Text>
       </Pressable>
 
-      <Text style={styles.eyebrow}>LOGSENTINEL LITE</Text>
+      <BrandHeader />
       <Text style={styles.title}>Historique local</Text>
       <Text style={styles.subtitle}>
         Ces éléments sont des pré-analyses confirmées. Ils ne représentent pas des détections de sécurité.
@@ -108,7 +110,7 @@ export default function HistoryScreen({ navigation }) {
 
       {isLoading ? (
         <View style={styles.emptyCard}>
-          <ActivityIndicator color="#6254D8" />
+          <ActivityIndicator color={colors.primary} />
           <Text style={styles.emptyText}>Chargement de l’historique…</Text>
         </View>
       ) : loadError ? (
@@ -214,39 +216,39 @@ export default function HistoryScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F4F6FC' },
+  container: { flex: 1, backgroundColor: colors.background },
   content: { paddingHorizontal: 22, paddingTop: 50, paddingBottom: 40 },
   backButton: { alignSelf: 'flex-start', paddingVertical: 8, marginBottom: 18 },
-  backText: { color: '#6254D8', fontSize: 15, fontWeight: '700' },
-  eyebrow: { color: '#6254D8', fontSize: 11, fontWeight: '800', letterSpacing: 1.5 },
-  title: { color: '#172033', fontSize: 27, fontWeight: '800', marginTop: 9 },
-  subtitle: { color: '#697386', fontSize: 14, lineHeight: 21, marginTop: 9, marginBottom: 20 },
-  emptyCard: { backgroundColor: '#FFFFFF', borderRadius: 14, padding: 20, borderWidth: 1, borderColor: '#E9ECF4' },
-  sectionTitle: { color: '#172033', fontSize: 17, fontWeight: '800', marginBottom: 12 },
-  emptyTitle: { color: '#30394D', fontWeight: '800', fontSize: 15 },
-  emptyText: { color: '#697386', fontSize: 13, lineHeight: 20, marginTop: 8 },
-  entryCard: { backgroundColor: '#FFFFFF', borderRadius: 16, padding: 18, marginBottom: 12, borderWidth: 1, borderColor: '#E6EAF3' },
-  entryName: { color: '#172033', fontSize: 16, fontWeight: '800' },
-  detail: { color: '#697386', fontSize: 13, marginTop: 7 },
+  backText: { color: colors.primary, fontSize: 15, fontWeight: '700' },
+  eyebrow: { color: colors.primary, fontSize: 11, fontWeight: '800', letterSpacing: 1.5 },
+  title: { color: colors.ink, fontSize: 27, fontWeight: '800', marginTop: 9 },
+  subtitle: { color: colors.muted, fontSize: 14, lineHeight: 21, marginTop: 9, marginBottom: 20 },
+  emptyCard: { backgroundColor: '#FFFFFF', borderRadius: 14, padding: 20, borderWidth: 1, borderColor: colors.border },
+  sectionTitle: { color: colors.ink, fontSize: 17, fontWeight: '800', marginBottom: 12 },
+  emptyTitle: { color: colors.ink, fontWeight: '800', fontSize: 15 },
+  emptyText: { color: colors.muted, fontSize: 13, lineHeight: 20, marginTop: 8 },
+  entryCard: { backgroundColor: '#FFFFFF', borderRadius: 16, padding: 18, marginBottom: 12, borderWidth: 1, borderColor: colors.border },
+  entryName: { color: colors.ink, fontSize: 16, fontWeight: '800' },
+  detail: { color: colors.muted, fontSize: 13, marginTop: 7 },
   statsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 7, marginTop: 12 },
-  stat: { color: '#493AA7', backgroundColor: '#EEEAFE', borderRadius: 7, paddingHorizontal: 8, paddingVertical: 6, fontSize: 11, fontWeight: '700' },
-  status: { color: '#514B7B', fontSize: 12, lineHeight: 18, marginTop: 11 },
+  stat: { color: colors.accentInk, backgroundColor: colors.accent, borderRadius: 7, paddingHorizontal: 8, paddingVertical: 6, fontSize: 11, fontWeight: '700' },
+  status: { color: colors.accentInk, fontSize: 12, lineHeight: 18, marginTop: 11 },
   deleteButton: { alignSelf: 'flex-start', paddingVertical: 10, marginTop: 5 },
   deleteButtonText: { color: '#B42323', fontSize: 13, fontWeight: '700' },
   localNote: { color: '#7B8496', fontSize: 12, lineHeight: 18, marginVertical: 10 },
-  settingsCard: { backgroundColor: '#FFFFFF', borderRadius: 14, padding: 16, marginTop: 8, borderWidth: 1, borderColor: '#E9ECF4' },
-  analysisEmptyCard: { backgroundColor: '#EEEAFE', borderRadius: 14, padding: 16, marginTop: 8, marginBottom: 12 },
-  settingsTitle: { color: '#172033', fontSize: 15, fontWeight: '800' },
+  settingsCard: { backgroundColor: '#FFFFFF', borderRadius: 14, padding: 16, marginTop: 8, borderWidth: 1, borderColor: colors.border },
+  analysisEmptyCard: { backgroundColor: colors.accent, borderRadius: 14, padding: 16, marginTop: 8, marginBottom: 12 },
+  settingsTitle: { color: colors.ink, fontSize: 15, fontWeight: '800' },
   disabledButton: { opacity: 0.45 },
   inlineButton: { alignSelf: 'flex-start', paddingVertical: 10 },
-  inlineButtonText: { color: '#6254D8', fontWeight: '700' },
+  inlineButtonText: { color: colors.primary, fontWeight: '700' },
   confirmCard: { backgroundColor: '#FFF8E7', borderWidth: 1, borderColor: '#E8C96A', borderRadius: 14, padding: 16, marginTop: 10 },
   confirmTitle: { color: '#513F13', fontSize: 15, fontWeight: '800' },
   confirmText: { color: '#514B3C', fontSize: 13, lineHeight: 19, marginTop: 8 },
   errorText: { color: '#A33232', fontSize: 13, marginTop: 8 },
   confirmActions: { flexDirection: 'row', justifyContent: 'flex-end', gap: 10, marginTop: 14 },
   cancelButton: { paddingVertical: 10, paddingHorizontal: 12 },
-  cancelButtonText: { color: '#6254D8', fontWeight: '700' },
+  cancelButtonText: { color: colors.primary, fontWeight: '700' },
   confirmDeleteButton: { backgroundColor: '#B42323', borderRadius: 8, paddingVertical: 10, paddingHorizontal: 14 },
   confirmDeleteText: { color: '#FFFFFF', fontWeight: '700' },
 });

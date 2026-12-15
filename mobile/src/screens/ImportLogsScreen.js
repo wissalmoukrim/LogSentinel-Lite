@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import colors from '../theme/colors';
+import BrandHeader from '../components/BrandHeader';
 import {
   Pressable,
   Platform,
@@ -114,7 +116,7 @@ export default function ImportLogsScreen({ navigation }) {
         <Text style={styles.backText}>‹ Retour</Text>
       </Pressable>
 
-      <Text style={styles.eyebrow}>LOGSENTINEL LITE</Text>
+      <BrandHeader />
 
       <Text style={styles.title}>Importer des journaux</Text>
 
@@ -262,7 +264,7 @@ export default function ImportLogsScreen({ navigation }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F4F6FC',
+    backgroundColor: colors.background,
   },
   content: {
     paddingHorizontal: 22,
@@ -275,24 +277,24 @@ const styles = StyleSheet.create({
     marginBottom: 22,
   },
   backText: {
-    color: '#6254D8',
+    color: colors.primary,
     fontSize: 16,
     fontWeight: '700',
   },
   eyebrow: {
-    color: '#6254D8',
+    color: colors.primary,
     fontSize: 11,
     fontWeight: '800',
     letterSpacing: 1.5,
   },
   title: {
-    color: '#172033',
+    color: colors.ink,
     fontSize: 27,
     fontWeight: '800',
     marginTop: 10,
   },
   subtitle: {
-    color: '#697386',
+    color: colors.muted,
     fontSize: 14,
     lineHeight: 22,
     marginTop: 10,
@@ -303,11 +305,11 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     padding: 18,
     borderWidth: 1,
-    borderColor: '#E6EAF3',
+    borderColor: colors.border,
     marginBottom: 18,
   },
   infoTitle: {
-    color: '#172033',
+    color: colors.ink,
     fontSize: 16,
     fontWeight: '700',
   },
@@ -318,17 +320,17 @@ const styles = StyleSheet.create({
     marginTop: 14,
   },
   formatBadge: {
-    backgroundColor: '#EEEAFE',
+    backgroundColor: colors.accent,
     borderRadius: 8,
     paddingHorizontal: 12,
     paddingVertical: 7,
   },
   formatText: {
-    color: '#6254D8',
+    color: colors.primary,
     fontWeight: '700',
   },
   infoDescription: {
-    color: '#697386',
+    color: colors.muted,
     fontSize: 13,
     lineHeight: 20,
     marginTop: 14,
@@ -339,7 +341,7 @@ const styles = StyleSheet.create({
     padding: 24,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#E6EAF3',
+    borderColor: colors.border,
   },
   errorCard: {
     backgroundColor: '#FDEEEE',
@@ -357,31 +359,31 @@ const styles = StyleSheet.create({
   fileIcon: {
     width: 58,
     height: 58,
-    backgroundColor: '#EEEAFE',
+    backgroundColor: colors.accent,
     borderRadius: 17,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 16,
   },
   fileIconText: {
-    color: '#6254D8',
+    color: colors.primary,
     fontSize: 17,
     fontWeight: '800',
   },
   uploadTitle: {
-    color: '#172033',
+    color: colors.ink,
     fontSize: 18,
     fontWeight: '800',
   },
   uploadDescription: {
-    color: '#697386',
+    color: colors.muted,
     fontSize: 13,
     lineHeight: 20,
     textAlign: 'center',
     marginTop: 10,
   },
   primaryButton: {
-    backgroundColor: '#6254D8',
+    backgroundColor: colors.primary,
     borderRadius: 12,
     paddingHorizontal: 22,
     paddingVertical: 15,
@@ -391,7 +393,7 @@ const styles = StyleSheet.create({
     marginTop: 22,
   },
   continueButton: {
-    backgroundColor: '#6254D8',
+    backgroundColor: colors.primary,
     borderRadius: 12,
     minHeight: 52,
     paddingHorizontal: 18,
@@ -427,7 +429,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   selectedTitle: {
-    color: '#172033',
+    color: colors.ink,
     fontSize: 15,
     fontWeight: '800',
   },
@@ -441,13 +443,13 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   fileName: {
-    color: '#172033',
+    color: colors.ink,
     fontSize: 15,
     fontWeight: '700',
     marginTop: 16,
   },
   fileDetail: {
-    color: '#697386',
+    color: colors.muted,
     fontSize: 13,
     marginTop: 7,
   },
@@ -461,18 +463,18 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   notice: {
-    backgroundColor: '#EEEAFE',
+    backgroundColor: colors.accent,
     borderRadius: 14,
     padding: 16,
     marginTop: 20,
   },
   noticeTitle: {
-    color: '#493AA7',
+    color: colors.accentInk,
     fontWeight: '800',
     fontSize: 14,
   },
   noticeText: {
-    color: '#514B7B',
+    color: colors.accentInk,
     fontSize: 13,
     lineHeight: 20,
     marginTop: 7,

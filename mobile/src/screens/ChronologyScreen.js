@@ -1,4 +1,6 @@
 import React, { useCallback, useState } from 'react';
+import colors from '../theme/colors';
+import BrandHeader from '../components/BrandHeader';
 import {
   ActivityIndicator,
   Pressable,
@@ -124,7 +126,7 @@ export default function ChronologyScreen({ navigation, route }) {
       <Pressable onPress={() => navigation.goBack()} style={styles.backButton}>
         <Text style={styles.backText}>‹ Retour</Text>
       </Pressable>
-      <Text style={styles.eyebrow}>LOGSENTINEL LITE</Text>
+      <BrandHeader />
       <Text style={styles.title}>Chronologie</Text>
 
       {demoMode ? (
@@ -148,7 +150,7 @@ export default function ChronologyScreen({ navigation, route }) {
           <FilterGroup title="Sévérité" items={FILTERS.severity} value={severityFilter} onChange={setSeverityFilter} />
           <FilterGroup title="Statut" items={FILTERS.status} value={statusFilter} onChange={setStatusFilter} />
 
-          {isLoading ? <ActivityIndicator color="#6254D8" /> : null}
+          {isLoading ? <ActivityIndicator color={colors.primary} /> : null}
           {!isLoading && filteredEvents.length === 0 ? (
             <View style={styles.emptyCard}>
               <Text style={styles.emptyTitle}>Aucun événement pour ces filtres</Text>
@@ -188,27 +190,27 @@ export default function ChronologyScreen({ navigation, route }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F4F6FC' },
+  container: { flex: 1, backgroundColor: colors.background },
   content: { paddingHorizontal: 22, paddingTop: 48, paddingBottom: 40 },
   backButton: { alignSelf: 'flex-start', paddingVertical: 8, marginBottom: 18 },
-  backText: { color: '#6254D8', fontSize: 15, fontWeight: '700' },
-  eyebrow: { color: '#6254D8', fontSize: 11, fontWeight: '800', letterSpacing: 1.5 },
-  title: { color: '#172033', fontSize: 27, fontWeight: '800', marginTop: 8, marginBottom: 16 },
-  emptyCard: { backgroundColor: '#FFFFFF', borderRadius: 15, padding: 18, marginBottom: 15, borderWidth: 1, borderColor: '#E6EAF3' },
-  emptyTitle: { color: '#172033', fontSize: 15, fontWeight: '800' },
-  bodyText: { color: '#697386', fontSize: 13, lineHeight: 19, marginTop: 8 },
-  demoButton: { alignSelf: 'flex-start', backgroundColor: '#6254D8', borderRadius: 9, paddingHorizontal: 13, paddingVertical: 11, marginTop: 13 },
+  backText: { color: colors.primary, fontSize: 15, fontWeight: '700' },
+  eyebrow: { color: colors.primary, fontSize: 11, fontWeight: '800', letterSpacing: 1.5 },
+  title: { color: colors.ink, fontSize: 27, fontWeight: '800', marginTop: 8, marginBottom: 16 },
+  emptyCard: { backgroundColor: '#FFFFFF', borderRadius: 15, padding: 18, marginBottom: 15, borderWidth: 1, borderColor: colors.border },
+  emptyTitle: { color: colors.ink, fontSize: 15, fontWeight: '800' },
+  bodyText: { color: colors.muted, fontSize: 13, lineHeight: 19, marginTop: 8 },
+  demoButton: { alignSelf: 'flex-start', backgroundColor: colors.primary, borderRadius: 9, paddingHorizontal: 13, paddingVertical: 11, marginTop: 13 },
   demoButtonText: { color: '#FFFFFF', fontWeight: '700', fontSize: 12 },
   filterGroup: { marginBottom: 12 },
-  filterTitle: { color: '#30394D', fontSize: 12, fontWeight: '800', marginBottom: 7 },
+  filterTitle: { color: colors.ink, fontSize: 12, fontWeight: '800', marginBottom: 7 },
   filterRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 7 },
-  eventCard: { backgroundColor: '#FFFFFF', borderRadius: 14, padding: 16, marginTop: 10, borderWidth: 1, borderColor: '#E6EAF3' },
+  eventCard: { backgroundColor: '#FFFFFF', borderRadius: 14, padding: 16, marginTop: 10, borderWidth: 1, borderColor: colors.border },
   eventHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
-  eventTime: { color: '#697386', fontSize: 11, flexShrink: 1, textAlign: 'right' },
-  eventSummary: { color: '#172033', fontSize: 14, fontWeight: '700', lineHeight: 20, marginTop: 11 },
-  eventMeta: { color: '#697386', fontSize: 11, marginTop: 7 },
-  openLink: { color: '#6254D8', fontSize: 12, fontWeight: '800', marginTop: 11 },
-  eventDetail: { backgroundColor: '#FFFFFF', borderRadius: 14, padding: 16, marginTop: 15, borderColor: '#CFC9F6', borderWidth: 1 },
-  detailTitle: { color: '#172033', fontSize: 15, fontWeight: '800' },
+  eventTime: { color: colors.muted, fontSize: 11, flexShrink: 1, textAlign: 'right' },
+  eventSummary: { color: colors.ink, fontSize: 14, fontWeight: '700', lineHeight: 20, marginTop: 11 },
+  eventMeta: { color: colors.muted, fontSize: 11, marginTop: 7 },
+  openLink: { color: colors.primary, fontSize: 12, fontWeight: '800', marginTop: 11 },
+  eventDetail: { backgroundColor: '#FFFFFF', borderRadius: 14, padding: 16, marginTop: 15, borderColor: colors.primary, borderWidth: 1 },
+  detailTitle: { color: colors.ink, fontSize: 15, fontWeight: '800' },
   closeButton: { alignSelf: 'flex-start' },
 });

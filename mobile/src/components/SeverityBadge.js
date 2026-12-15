@@ -1,4 +1,5 @@
 import React from 'react';
+import colors from '../theme/colors';
 import { StyleSheet, Text, View } from 'react-native';
 
 const palette = {
@@ -6,7 +7,7 @@ const palette = {
   high: { background: '#FDEDE5', text: '#A64116', label: 'Élevée' },
   medium: { background: '#FFF3D6', text: '#795B0E', label: 'Moyenne' },
   low: { background: '#E8F1FF', text: '#2854A2', label: 'Faible' },
-  info: { background: '#E8F7EF', text: '#18794E', label: 'Info' },
+  info: { background: colors.accent, text: colors.accentInk, label: 'Info' },
 };
 
 export default function SeverityBadge({ severity }) {

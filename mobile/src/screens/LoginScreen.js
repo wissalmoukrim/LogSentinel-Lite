@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import colors from '../theme/colors';
+import BrandHeader from '../components/BrandHeader';
 import {
   KeyboardAvoidingView,
   Platform,
@@ -35,11 +37,9 @@ export default function LoginScreen({ navigation }) {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <View style={styles.content}>
-        <View style={styles.logo}>
-          <Text style={styles.logoText}>LS</Text>
-        </View>
+        <BrandHeader />
 
-        <Text style={styles.title}>LogSentinel Lite</Text>
+        <Text style={styles.title}>Connexion</Text>
 
         <Text style={styles.subtitle}>
           Analyse intelligente des journaux de sécurité
@@ -96,19 +96,22 @@ export default function LoginScreen({ navigation }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F4F6FC',
+    backgroundColor: colors.background,
   },
   content: {
     flex: 1,
     justifyContent: 'center',
-    paddingHorizontal: 28,
+    alignSelf: 'center',
+    width: '100%',
+    maxWidth: 480,
+    paddingHorizontal: 22,
     paddingVertical: 30,
   },
   logo: {
     width: 64,
     height: 64,
     borderRadius: 20,
-    backgroundColor: '#6254D8',
+    backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
     alignSelf: 'center',
@@ -123,38 +126,43 @@ const styles = StyleSheet.create({
     fontSize: 28,
     fontWeight: '800',
     textAlign: 'center',
-    color: '#172033',
+    color: colors.ink,
   },
   subtitle: {
     fontSize: 14,
-    color: '#697386',
+    color: colors.muted,
     textAlign: 'center',
     marginTop: 10,
-    marginBottom: 38,
+    marginBottom: 20,
     lineHeight: 21,
   },
   form: {
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 17,
+    padding: 17,
     gap: 10,
   },
   label: {
     fontSize: 14,
-    color: '#30394D',
+    color: colors.ink,
     fontWeight: '600',
     marginTop: 8,
   },
   input: {
     height: 52,
     borderWidth: 1,
-    borderColor: '#DDE2EE',
+    borderColor: colors.border,
     borderRadius: 12,
     backgroundColor: '#FFFFFF',
     paddingHorizontal: 15,
     fontSize: 15,
-    color: '#172033',
+    color: colors.ink,
   },
   button: {
     height: 52,
-    backgroundColor: '#6254D8',
+    backgroundColor: colors.primary,
     borderRadius: 12,
     justifyContent: 'center',
     alignItems: 'center',
@@ -169,7 +177,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   footer: {
-    color: '#7B8496',
+    color: colors.muted,
     fontSize: 12,
     textAlign: 'center',
     marginTop: 30,

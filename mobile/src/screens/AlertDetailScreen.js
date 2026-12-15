@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import colors from '../theme/colors';
+import BrandHeader from '../components/BrandHeader';
 import {
   Pressable,
   ScrollView,
@@ -35,7 +37,7 @@ export default function AlertDetailScreen({ navigation, route }) {
       <Pressable onPress={() => navigation.goBack()} style={styles.backButton}>
         <Text style={styles.backText}>‹ Retour</Text>
       </Pressable>
-      <Text style={styles.eyebrow}>LOGSENTINEL LITE</Text>
+      <BrandHeader />
       <Text style={styles.title}>Détail de l’alerte</Text>
 
       {!demo || !alert ? (
@@ -104,24 +106,24 @@ export default function AlertDetailScreen({ navigation, route }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F4F6FC' },
+  container: { flex: 1, backgroundColor: colors.background },
   content: { paddingHorizontal: 22, paddingTop: 48, paddingBottom: 40 },
   backButton: { alignSelf: 'flex-start', paddingVertical: 8, marginBottom: 18 },
-  backText: { color: '#6254D8', fontSize: 15, fontWeight: '700' },
-  eyebrow: { color: '#6254D8', fontSize: 11, fontWeight: '800', letterSpacing: 1.5 },
-  title: { color: '#172033', fontSize: 27, fontWeight: '800', marginTop: 8, marginBottom: 16 },
-  card: { backgroundColor: '#FFFFFF', borderRadius: 15, padding: 18, borderWidth: 1, borderColor: '#E6EAF3', marginBottom: 13 },
+  backText: { color: colors.primary, fontSize: 15, fontWeight: '700' },
+  eyebrow: { color: colors.primary, fontSize: 11, fontWeight: '800', letterSpacing: 1.5 },
+  title: { color: colors.ink, fontSize: 27, fontWeight: '800', marginTop: 8, marginBottom: 16 },
+  card: { backgroundColor: '#FFFFFF', borderRadius: 15, padding: 18, borderWidth: 1, borderColor: colors.border, marginBottom: 13 },
   headerRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  status: { color: '#697386', fontSize: 12, fontWeight: '800' },
-  alertTitle: { color: '#172033', fontSize: 18, lineHeight: 24, fontWeight: '800', marginTop: 13 },
-  meta: { color: '#697386', fontSize: 12, lineHeight: 18, marginTop: 7 },
-  cardTitle: { color: '#172033', fontSize: 15, fontWeight: '800', marginTop: 3 },
-  bodyText: { color: '#697386', fontSize: 13, lineHeight: 20, marginTop: 7, marginBottom: 12 },
-  contextItem: { color: '#514B7B', fontSize: 13, lineHeight: 19, marginTop: 7 },
+  status: { color: colors.muted, fontSize: 12, fontWeight: '800' },
+  alertTitle: { color: colors.ink, fontSize: 18, lineHeight: 24, fontWeight: '800', marginTop: 13 },
+  meta: { color: colors.muted, fontSize: 12, lineHeight: 18, marginTop: 7 },
+  cardTitle: { color: colors.ink, fontSize: 15, fontWeight: '800', marginTop: 3 },
+  bodyText: { color: colors.muted, fontSize: 13, lineHeight: 20, marginTop: 7, marginBottom: 12 },
+  contextItem: { color: colors.accentInk, fontSize: 13, lineHeight: 19, marginTop: 7 },
   mitreNote: { color: '#7B8496', fontSize: 12, lineHeight: 17, marginTop: 13 },
   statusOptions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 4 },
-  statusOption: { borderRadius: 9, borderWidth: 1, borderColor: '#DDE2EE', paddingHorizontal: 12, paddingVertical: 10 },
-  statusOptionSelected: { backgroundColor: '#6254D8', borderColor: '#6254D8' },
-  statusOptionText: { color: '#30394D', fontSize: 12, fontWeight: '700' },
+  statusOption: { borderRadius: 9, borderWidth: 1, borderColor: colors.border, paddingHorizontal: 12, paddingVertical: 10 },
+  statusOptionSelected: { backgroundColor: colors.primary, borderColor: colors.primary },
+  statusOptionText: { color: colors.ink, fontSize: 12, fontWeight: '700' },
   statusOptionTextSelected: { color: '#FFFFFF' },
 });
