@@ -1,3 +1,5 @@
+import uuid
+from pydantic import BaseModel
 from fastapi import APIRouter, UploadFile, File, HTTPException
 from app.models.event import PreAnalysisReport
 from app.services.parsers.ssh_parser import parse_ssh_line
@@ -100,3 +102,34 @@ async def analyze(file: UploadFile = File(...)):
         raise HTTPException(422, "Aucune ligne analysable dans le fichier.")
 
     return result
+# ===== Authentification (FR-01) =====
+
+class LoginRequest(BaseModel):
+    username: str
+    password: str
+
+
+class LoginResponse(BaseModel):
+    token: str
+    username: str
+
+
+# Comptes de démonstration (à remplacer par une vraie base plus tard)
+DEMO_USERS = {
+    "demo": "demo123",
+    "admin": "admin123",
+    "salma": "salma123",
+}
+
+
+@router.post("/auth/login", response_model=LoginResponse)
+async def login(request: LoginRequest):
+    """Authentification simple (FR-01). Retourne un token de démonstration."""
+    if request.username not in DEMO_USERS:
+        raise HTTPException(401, "Identifiants invalides")
+
+    if DEMO_USERS[request.username] != request.password:
+        raise HTTPException(401, "Identifiants invalides")
+
+    token = f"demo-token-{request.username}-{uuid.uuid4().hex[:8]}"
+    return LoginResponse(token=token, username=request.username)
