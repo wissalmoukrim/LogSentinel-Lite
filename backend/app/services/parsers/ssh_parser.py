@@ -4,18 +4,18 @@ from typing import Optional, Dict
 
 # Regex pour les lignes SSH classiques (auth.log / secure)
 PATTERN_FAILED = re.compile(
-    r"^(?P<timestamp>\w+\s+\d+\s+\d+:\d+:\d+)\s+\S+\s+sshd\[\d+\]:\s+"
-    r"Failed password for (?:invalid user )?(?P<user>\S+) from (?P<ip>[\d.]+) port (?P<port>\d+)"
+    r"^(?P<timestamp>\w+\s+\d+\s+\d+:\d+:\d+)\s+\S+\s+sshd(?:-session)?\[\d+\]:\s+"
+    r"Failed password for (?:invalid user )?(?P<user>\S+) from (?P<ip>[\da-fA-F:.]+) port (?P<port>\d+)"
 )
 
 PATTERN_ACCEPTED = re.compile(
-    r"^(?P<timestamp>\w+\s+\d+\s+\d+:\d+:\d+)\s+\S+\s+sshd\[\d+\]:\s+"
-    r"Accepted (?:password|publickey) for (?P<user>\S+) from (?P<ip>[\d.]+) port (?P<port>\d+)"
+    r"^(?P<timestamp>\w+\s+\d+\s+\d+:\d+:\d+)\s+\S+\s+sshd(?:-session)?\[\d+\]:\s+"
+    r"Accepted (?:password|publickey) for (?P<user>\S+) from (?P<ip>[\da-fA-F:.]+) port (?P<port>\d+)"
 )
 
 PATTERN_INVALID = re.compile(
-    r"^(?P<timestamp>\w+\s+\d+\s+\d+:\d+:\d+)\s+\S+\s+sshd\[\d+\]:\s+"
-    r"Invalid user (?P<user>\S+) from (?P<ip>[\d.]+) port (?P<port>\d+)"
+    r"^(?P<timestamp>\w+\s+\d+\s+\d+:\d+:\d+)\s+\S+\s+sshd(?:-session)?\[\d+\]:\s+"
+    r"Invalid user (?P<user>\S+) from (?P<ip>[\da-fA-F:.]+) port (?P<port>\d+)"
 )
 
 
