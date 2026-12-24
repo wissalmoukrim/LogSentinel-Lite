@@ -1,0 +1,5 @@
+Dec 13 10:22:31 server sshd[1234]: Failed password for root from 192.168.1.10 port 22 ssh2
+ceci n'est pas une ligne de log valide
+Dec 13 10:22:55 server sshd[1234]: Accepted password for alice from 192.168.1.10 port 22 ssh2
+n'importe quoi
+Dec 13 10:23:20 server sshd[1234]: Accepted publickey for bob from 10.0.0.99 port 22 ssh2

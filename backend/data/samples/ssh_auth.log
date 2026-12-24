@@ -1,0 +1,9 @@
+Dec 13 10:22:31 server sshd[1234]: Failed password for root from 192.168.1.10 port 22 ssh2
+Dec 13 10:22:35 server sshd[1234]: Failed password for root from 192.168.1.10 port 22 ssh2
+Dec 13 10:22:40 server sshd[1234]: Failed password for root from 192.168.1.10 port 22 ssh2
+Dec 13 10:22:45 server sshd[1234]: Failed password for admin from 192.168.1.10 port 22 ssh2
+Dec 13 10:22:50 server sshd[1234]: Failed password for alice from 192.168.1.10 port 22 ssh2
+Dec 13 10:22:55 server sshd[1234]: Accepted password for alice from 192.168.1.10 port 22 ssh2
+Dec 13 10:23:01 server sshd[1234]: Invalid user test from 10.0.0.5 port 22
+Dec 13 10:23:10 server sshd[1234]: Failed password for invalid user test from 10.0.0.5 port 22 ssh2
+Dec 13 10:23:20 server sshd[1234]: Accepted publickey for bob from 10.0.0.99 port 22 ssh2
