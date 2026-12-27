@@ -1,0 +1,55 @@
+case_id,scenario,source_ip,is_attack,expected_rules
+dev-001,brute_force_reussi,192.0.2.1,1,DET-01 DET-02
+dev-002,negatif_2_comptes,192.0.2.2,0,
+dev-003,spraying,192.0.2.3,1,DET-03
+dev-004,brute_force,192.0.2.4,1,DET-01
+dev-005,negatif_2_comptes,192.0.2.5,0,
+dev-006,brute_force_lent,192.0.2.6,1,
+dev-007,negatif_4_echecs,192.0.2.7,0,
+dev-008,brute_force,192.0.2.8,1,DET-01
+dev-009,oubli_mot_de_passe,192.0.2.9,0,DET-01 DET-02
+dev-010,normal_faute,192.0.2.10,0,
+dev-011,normal_faute,192.0.2.11,0,
+dev-012,negatif_2_comptes,192.0.2.12,0,
+dev-013,oubli_mot_de_passe,192.0.2.13,0,DET-01 DET-02
+dev-014,brute_force_lent,192.0.2.14,1,
+dev-015,brute_force,192.0.2.15,1,DET-01
+dev-016,normal_succes,192.0.2.16,0,
+dev-017,negatif_2_comptes,192.0.2.17,0,
+dev-018,spraying,192.0.2.18,1,DET-03
+dev-019,normal_succes,192.0.2.19,0,
+dev-020,brute_force_lent,192.0.2.20,1,
+dev-021,normal_faute,192.0.2.21,0,
+dev-022,brute_force_reussi,192.0.2.22,1,DET-01 DET-02
+dev-023,negatif_2_comptes,192.0.2.23,0,
+dev-024,brute_force_reussi,192.0.2.24,1,DET-01 DET-02
+dev-025,oubli_mot_de_passe,192.0.2.25,0,DET-01 DET-02
+dev-026,normal_succes,192.0.2.26,0,
+dev-027,oubli_mot_de_passe,192.0.2.27,0,DET-01 DET-02
+dev-028,spraying,192.0.2.28,1,DET-03
+dev-029,negatif_2_comptes,192.0.2.29,0,
+dev-030,brute_force,192.0.2.30,1,DET-01
+dev-031,brute_force_lent,192.0.2.31,1,
+dev-032,oubli_mot_de_passe,192.0.2.32,0,DET-01 DET-02
+dev-033,negatif_4_echecs,192.0.2.33,0,
+dev-034,brute_force_reussi,192.0.2.34,1,DET-01 DET-02
+dev-035,brute_force,192.0.2.35,1,DET-01
+dev-036,brute_force_lent,192.0.2.36,1,
+dev-037,negatif_4_echecs,192.0.2.37,0,
+dev-038,spraying,192.0.2.38,1,DET-03
+dev-039,brute_force_lent,192.0.2.39,1,
+dev-040,normal_succes,192.0.2.40,0,
+dev-041,oubli_mot_de_passe,192.0.2.41,0,DET-01 DET-02
+dev-042,brute_force_reussi,192.0.2.42,1,DET-01 DET-02
+dev-043,normal_succes,192.0.2.43,0,
+dev-044,brute_force,192.0.2.44,1,DET-01
+dev-045,spraying,192.0.2.45,1,DET-03
+dev-046,normal_faute,192.0.2.46,0,
+dev-047,normal_faute,192.0.2.47,0,
+dev-048,negatif_4_echecs,192.0.2.48,0,
+dev-049,negatif_4_echecs,192.0.2.49,0,
+dev-050,negatif_4_echecs,192.0.2.50,0,
+dev-051,spraying,192.0.2.51,1,DET-03
+dev-052,normal_succes,192.0.2.52,0,
+dev-053,normal_faute,192.0.2.53,0,
+dev-054,brute_force_reussi,192.0.2.54,1,DET-01 DET-02
