@@ -1,0 +1,5 @@
+evaluation,tp,fp,fn,tn,precision,rappel,f1
+DET-01,18,0,0,36,1.0,1.0,1.0
+DET-02,0,0,12,42,0,0.0,0
+DET-03,0,0,6,48,0,0.0,0
+GLOBAL (attaques),12,6,12,24,0.667,0.5,0.571

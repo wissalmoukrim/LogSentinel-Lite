@@ -1,0 +1,91 @@
+case_id,scenario,source_ip,is_attack,expected_rules
+test-001,brute_force,198.51.100.1,1,DET-01
+test-002,brute_force,198.51.100.2,1,DET-01
+test-003,brute_force,198.51.100.3,1,DET-01
+test-004,spraying,198.51.100.4,1,DET-03
+test-005,brute_force_lent,198.51.100.5,1,
+test-006,normal_succes,198.51.100.6,0,
+test-007,oubli_mot_de_passe,198.51.100.7,0,DET-01 DET-02
+test-008,brute_force_reussi,198.51.100.8,1,DET-01 DET-02
+test-009,normal_succes,198.51.100.9,0,
+test-010,negatif_2_comptes,198.51.100.10,0,
+test-011,brute_force,198.51.100.11,1,DET-01
+test-012,normal_faute,198.51.100.12,0,
+test-013,normal_faute,198.51.100.13,0,
+test-014,normal_succes,198.51.100.14,0,
+test-015,oubli_mot_de_passe,198.51.100.15,0,DET-01 DET-02
+test-016,brute_force,198.51.100.16,1,DET-01
+test-017,spraying,198.51.100.17,1,DET-03
+test-018,negatif_4_echecs,198.51.100.18,0,
+test-019,negatif_2_comptes,198.51.100.19,0,
+test-020,brute_force_lent,198.51.100.20,1,
+test-021,oubli_mot_de_passe,198.51.100.21,0,DET-01 DET-02
+test-022,spraying,198.51.100.22,1,DET-03
+test-023,normal_succes,198.51.100.23,0,
+test-024,oubli_mot_de_passe,198.51.100.24,0,DET-01 DET-02
+test-025,brute_force_reussi,198.51.100.25,1,DET-01 DET-02
+test-026,brute_force_lent,198.51.100.26,1,
+test-027,brute_force_lent,198.51.100.27,1,
+test-028,spraying,198.51.100.28,1,DET-03
+test-029,negatif_2_comptes,198.51.100.29,0,
+test-030,brute_force_reussi,198.51.100.30,1,DET-01 DET-02
+test-031,brute_force_lent,198.51.100.31,1,
+test-032,normal_succes,198.51.100.32,0,
+test-033,negatif_2_comptes,198.51.100.33,0,
+test-034,brute_force_lent,198.51.100.34,1,
+test-035,oubli_mot_de_passe,198.51.100.35,0,DET-01 DET-02
+test-036,negatif_4_echecs,198.51.100.36,0,
+test-037,oubli_mot_de_passe,198.51.100.37,0,DET-01 DET-02
+test-038,negatif_2_comptes,198.51.100.38,0,
+test-039,negatif_4_echecs,198.51.100.39,0,
+test-040,brute_force_reussi,198.51.100.40,1,DET-01 DET-02
+test-041,normal_faute,198.51.100.41,0,
+test-042,brute_force_reussi,198.51.100.42,1,DET-01 DET-02
+test-043,oubli_mot_de_passe,198.51.100.43,0,DET-01 DET-02
+test-044,normal_succes,198.51.100.44,0,
+test-045,negatif_4_echecs,198.51.100.45,0,
+test-046,brute_force_reussi,198.51.100.46,1,DET-01 DET-02
+test-047,normal_faute,198.51.100.47,0,
+test-048,negatif_2_comptes,198.51.100.48,0,
+test-049,negatif_2_comptes,198.51.100.49,0,
+test-050,normal_succes,198.51.100.50,0,
+test-051,negatif_4_echecs,198.51.100.51,0,
+test-052,oubli_mot_de_passe,198.51.100.52,0,DET-01 DET-02
+test-053,normal_succes,198.51.100.53,0,
+test-054,brute_force_lent,198.51.100.54,1,
+test-055,negatif_2_comptes,198.51.100.55,0,
+test-056,oubli_mot_de_passe,198.51.100.56,0,DET-01 DET-02
+test-057,negatif_4_echecs,198.51.100.57,0,
+test-058,brute_force,198.51.100.58,1,DET-01
+test-059,brute_force_reussi,198.51.100.59,1,DET-01 DET-02
+test-060,brute_force,198.51.100.60,1,DET-01
+test-061,negatif_4_echecs,198.51.100.61,0,
+test-062,normal_faute,198.51.100.62,0,
+test-063,negatif_4_echecs,198.51.100.63,0,
+test-064,negatif_4_echecs,198.51.100.64,0,
+test-065,brute_force_lent,198.51.100.65,1,
+test-066,brute_force_lent,198.51.100.66,1,
+test-067,normal_succes,198.51.100.67,0,
+test-068,brute_force,198.51.100.68,1,DET-01
+test-069,normal_faute,198.51.100.69,0,
+test-070,negatif_2_comptes,198.51.100.70,0,
+test-071,normal_faute,198.51.100.71,0,
+test-072,normal_faute,198.51.100.72,0,
+test-073,normal_succes,198.51.100.73,0,
+test-074,negatif_2_comptes,198.51.100.74,0,
+test-075,brute_force,198.51.100.75,1,DET-01
+test-076,spraying,198.51.100.76,1,DET-03
+test-077,brute_force_reussi,198.51.100.77,1,DET-01 DET-02
+test-078,spraying,198.51.100.78,1,DET-03
+test-079,spraying,198.51.100.79,1,DET-03
+test-080,brute_force,198.51.100.80,1,DET-01
+test-081,spraying,198.51.100.81,1,DET-03
+test-082,spraying,198.51.100.82,1,DET-03
+test-083,spraying,198.51.100.83,1,DET-03
+test-084,negatif_4_echecs,198.51.100.84,0,
+test-085,normal_faute,198.51.100.85,0,
+test-086,brute_force_lent,198.51.100.86,1,
+test-087,brute_force_reussi,198.51.100.87,1,DET-01 DET-02
+test-088,brute_force_reussi,198.51.100.88,1,DET-01 DET-02
+test-089,oubli_mot_de_passe,198.51.100.89,0,DET-01 DET-02
+test-090,normal_faute,198.51.100.90,0,
